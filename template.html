@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Songyan Zhu · Geospatial Data Science</title>
+<meta name="description" content="Songyan Zhu, Lecturer in Geospatial Data Science at the University of Southampton. Carbon, water and energy fluxes, process-informed machine learning and satellite remote sensing.">
+<meta property="og:title" content="Songyan Zhu · Geospatial Data Science">
+<meta property="og:description" content="Lecturer in Geospatial Data Science, University of Southampton.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <nav class="wrap nav">
+    <a class="brand" href="#top">Songyan Zhu</a>
+    <div class="links">
+      <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
+      <a href="#publications">Publications</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <div class="avatar" aria-hidden="true">SZ</div>
+    <div>
+      <h1>Songyan Zhu</h1>
+      <p class="role">Lecturer in Geospatial Data Science<br>School of Geography and Environmental Science, University of Southampton</p>
+      <p class="bio">I study how land ecosystems exchange carbon, water and energy with the atmosphere, and how these exchanges respond to climate extremes, air pollution and land management. My work combines eddy covariance measurements, satellite remote sensing and process-informed machine learning to build consistent, explainable estimates from the field scale to the globe.</p>
+      <p class="bio">I joined Southampton in September 2024, after postdoctoral research at the University of Edinburgh and the National Centre for Earth Observation. I received my PhD in 2023. I am a member of Southampton Geospatial and the Southampton Space Institute.</p>
+      <p class="callout">I welcome enquiries from prospective PhD students.</p>
+      <ul class="profiles">
+        <li><a href="mailto:Songyan.Zhu@soton.ac.uk">Email</a></li>
+        <li><a href="https://orcid.org/0000-0001-6899-9920">ORCID</a></li>
+        <li><a href="https://scholar.google.com/citations?user=4huJ6eUAAAAJ&amp;hl=en">Google Scholar</a></li>
+        <li><a href="https://github.com/songyanzhu">GitHub</a></li>
+        <li><a href="https://www.southampton.ac.uk/people/665c6d/doctor-songyan-zhu">University profile</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="research" class="wrap">
+    <h2>Research</h2>
+    <div class="cards">
+      <article class="card">
+        <h3>Upscaling ecosystem fluxes</h3>
+        <p>The UFLUX framework turns eddy covariance tower records into consistent maps of carbon, water and energy fluxes across scales, with gap-filling methods tested on long and difficult data gaps.</p>
+      </article>
+      <article class="card">
+        <h3>Process-informed machine learning</h3>
+        <p>Hybrid models that embed ecological processes in machine learning, so that estimates of photosynthesis and respiration stay explainable and transfer to sites and regions without towers.</p>
+      </article>
+      <article class="card">
+        <h3>Remote sensing of land and air</h3>
+        <p>Satellite estimates of vegetation productivity across platforms and resolutions, and of air pollutants such as NO₂ and PM₂.₅, including how ambient pollution affects ecosystem productivity.</p>
+      </article>
+      <article class="card">
+        <h3>Extremes, management and resilience</h3>
+        <p>How droughts, heatwaves and their compound occurrence affect ecosystems, and how grassland management and land use shape carbon uptake in a changing climate.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="projects" class="wrap">
+    <h2>Projects</h2>
+    <ul class="projects">
+      <li><span class="tag active">Active</span><strong>Precision Ecology for a Changing World</strong></li>
+      <li><span class="tag">Completed</span><strong>IMPACT – Intelligent Multimodal Platform for Consistent Terrestrial Ecosystem Remote Sensing</strong> <span class="muted">Royal Society Research Grant</span></li>
+      <li><span class="tag">Completed</span><strong>Harnessing the power of a physics-informed geospatial AI model for the sustainable management of UK grasslands</strong></li>
+      <li><span class="tag">Completed</span><strong>Investigating ecosystem responses and model sensitivities to heatwaves, droughts and their compound occurrence</strong></li>
+    </ul>
+  </section>
+
+  <section id="publications" class="wrap">
+    <div class="pubhead">
+      <h2>Publications</h2>
+      <div class="filters" role="group" aria-label="Filter publications">
+        <button class="on" data-f="all">All <span>{N_ALL}</span></button>
+        <button data-f="first">First author <span>{N_FIRST}</span></button>
+      </div>
+    </div>
+    <p class="muted small">Peer-reviewed articles and preprints. The full list is on <a href="https://scholar.google.com/citations?user=4huJ6eUAAAAJ&amp;hl=en">Google Scholar</a>.</p>
+    {PUBS}
+  </section>
+
+  <section id="contact" class="wrap">
+    <h2>Contact</h2>
+    <p>School of Geography and Environmental Science, University of Southampton, Highfield, Southampton SO17 1BJ, United Kingdom</p>
+    <p><a href="mailto:Songyan.Zhu@soton.ac.uk">Songyan.Zhu@soton.ac.uk</a></p>
+  </section>
+</main>
+
+<footer class="wrap foot">Last updated {UPDATED}</footer>
+
+<script>
+document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.filters button').forEach(x => x.classList.toggle('on', x === b));
+  const f = b.dataset.f;
+  document.querySelectorAll('.pub').forEach(p => { p.hidden = f === 'first' && !p.classList.contains('first'); });
+  document.querySelectorAll('.year').forEach(y => {
+    y.hidden = ![...y.querySelectorAll('.pub')].some(p => !p.hidden);
+  });
+}));
+</script>
+</body>
+</html>
